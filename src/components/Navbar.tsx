@@ -22,7 +22,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#DCE6E0] bg-[#F2F6F4]/95 text-[#171916] backdrop-blur-md transition-colors duration-200 dark:border-[#232D28] dark:bg-[#141A17]/95 dark:text-[#F4F3EE]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+      <div className="flex w-full items-center justify-between gap-6 px-[clamp(1.25rem,6vw,6.25rem)] py-4">
         <a
           href="#"
           className={`font-display text-[1.75rem] font-medium tracking-[-0.03em] text-[#171916] whitespace-nowrap shrink-0 dark:text-[#F4F3EE] ${FOCUS}`}

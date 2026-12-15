@@ -78,7 +78,7 @@ export function PamShowcase() {
 
       <main>
         {/* Section 1 : Hero vitrine de la boutique pam */}
-        <section className="mx-auto max-w-6xl px-6 pt-12 pb-16 md:pt-16 md:pb-24">
+        <section className="w-full px-[clamp(1.25rem,6vw,6.25rem)] pt-12 pb-16 md:pt-16 md:pb-24">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -167,7 +167,7 @@ export function PamShowcase() {
         <BoutiqueCatalog />
 
         {/* Section 4 : La Boutique & Engagements */}
-        <section id="boutique" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <section id="boutique" className="w-full px-[clamp(1.25rem,6vw,6.25rem)] py-16 md:py-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-sm font-medium text-[#1B4D3E] dark:text-[#86C5AA]">
@@ -209,7 +209,7 @@ export function PamShowcase() {
           id="horaires"
           className="border-t border-[#EAEAEA] bg-white py-16 md:py-24 dark:border-[#262A25] dark:bg-[#141714]"
         >
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="w-full px-[clamp(1.25rem,6vw,6.25rem)]">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <p className="text-sm font-medium text-[#1B4D3E] dark:text-[#86C5AA]">
@@ -345,7 +345,7 @@ export function PamShowcase() {
       </main>
 
       <footer className="border-t border-[#143B2F] bg-[#1B4D3E] pt-16 pb-10 text-white transition-colors duration-200 dark:border-[#243E35] dark:bg-[#11211B]">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="w-full px-[clamp(1.25rem,6vw,6.25rem)]">
           <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <a
