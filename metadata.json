@@ -1,0 +1,8 @@
+{
+  "name": "pam — Alimentation générale & Proximité",
+  "description": "Site informatif de la boutique pam au Marché Massalassi à Lomé : alimentation générale, boissons, hygiène, papeterie, tarifs en FCFA, horaires et contact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
