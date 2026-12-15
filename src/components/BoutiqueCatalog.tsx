@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, MessageCircle, Search, X } from 'lucide-react';
+import { ArrowRight, Download, MessageCircle, Search, X } from 'lucide-react';
 import {
   CATEGORIES,
   PRODUCTS,
@@ -72,6 +72,120 @@ export function BoutiqueCatalog() {
   const handleSelectCategory = (category: CategoryId) => {
     setActiveCategory(category);
     document.getElementById('produits')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const downloadProductSheet = async (product: ProductItem) => {
+    const clean = (text: string) =>
+      text.replace(/[’‘]/g, "'").replace(/œ/g, 'oe').replace(/Œ/g, 'OE');
+    try {
+      const { jsPDF } = await import('jspdf');
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      doc.setFillColor(27, 77, 62);
+      doc.rect(0, 0, 210, 32, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text('PamPam', 15, 14);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text(clean(`${STORE_DETAILS.addressLine1}, ${STORE_DETAILS.addressLine2}`), 15, 22);
+      doc.text(
+        `${lang === 'fr' ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'} : ${STORE_DETAILS.phoneDisplay}`,
+        15,
+        27.5,
+      );
+
+      let y = 40;
+      try {
+        const response = await fetch(product.imageSrc);
+        const blob = await response.blob();
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        const props = doc.getImageProperties(dataUrl);
+        const ratio = Math.min(180 / props.width, 115 / props.height);
+        const width = props.width * ratio;
+        const height = props.height * ratio;
+        doc.addImage(
+          dataUrl,
+          blob.type.includes('png') ? 'PNG' : 'JPEG',
+          (210 - width) / 2,
+          y,
+          width,
+          height,
+        );
+        y += height + 9;
+      } catch {
+        // Image optionnelle : la fiche texte est quand même générée.
+      }
+
+      doc.setTextColor(23, 25, 22);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      const nameLines = doc.splitTextToSize(clean(product.name[lang]), 180);
+      doc.text(nameLines, 15, y);
+      y += nameLines.length * 8 + 3;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(90, 94, 85);
+      const categoryLabel =
+        CATEGORIES.find((c) => c.id === product.category)?.label[lang] ?? product.category;
+      doc.text(
+        clean(
+          `${categoryLabel} · ${product.availability[lang]} · ${product.unit[lang]}`,
+        ),
+        15,
+        y,
+      );
+      y += 8;
+
+      doc.setTextColor(23, 25, 22);
+      doc.setFontSize(12);
+      const descriptionLines = doc.splitTextToSize(clean(product.description[lang]), 180);
+      doc.text(descriptionLines, 15, y);
+      y += descriptionLines.length * 6 + 4;
+
+      doc.setFontSize(11);
+      for (const [term, value] of product.specs[lang]) {
+        const termText = clean(`${term} :`);
+        const valueLines = doc.splitTextToSize(clean(value), 120);
+        doc.setFont('helvetica', 'bold');
+        doc.text(termText, 15, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(valueLines, 60, y);
+        y += Math.max(1, valueLines.length) * 5.5 + 1.5;
+      }
+
+      y += 6;
+      doc.setDrawColor(27, 77, 62);
+      doc.line(15, y, 195, y);
+      y += 7;
+      doc.setFontSize(10);
+      doc.setTextColor(90, 94, 85);
+      doc.text(
+        clean(
+          lang === 'fr'
+            ? 'Disponibilité et prix confirmés en boutique ou par WhatsApp.'
+            : 'Availability and price confirmed in store or by WhatsApp.',
+        ),
+        15,
+        y,
+      );
+
+      doc.save(`${product.id}-pampam.pdf`);
+    } catch {
+      const link = document.createElement('a');
+      link.href = product.imageSrc;
+      link.download = `${product.id}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
   };
 
   const featured = SHOWCASE_GROUPS.slice(0, 2);
@@ -359,7 +473,7 @@ export function BoutiqueCatalog() {
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="pam-product-modal-title"
+            aria-labelledby="PamPam-product-modal-title"
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -399,7 +513,7 @@ export function BoutiqueCatalog() {
                     {CATEGORIES.find((c) => c.id === selected.category)?.label[lang]}
                   </p>
                   <h3
-                    id="pam-product-modal-title"
+                    id="PamPam-product-modal-title"
                     className="mt-2 font-display text-2xl font-medium text-[#171916] dark:text-[#F4F3EE]"
                   >
                     {selected.name[lang]}
@@ -424,8 +538,8 @@ export function BoutiqueCatalog() {
                     <a
                       href={`${STORE_DETAILS.whatsappHref}?text=${encodeURIComponent(
                         lang === 'fr'
-                          ? `Bonjour pam, je souhaite connaître la disponibilité pour : ${selected.name.fr}`
-                          : `Hello pam, could you share availability for: ${selected.name.en}`,
+                          ? `Bonjour PamPam, je souhaite connaître la disponibilité pour : ${selected.name.fr}`
+                          : `Hello PamPam, could you share availability for: ${selected.name.en}`,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -434,6 +548,14 @@ export function BoutiqueCatalog() {
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       <span>{copy.modalContactCta}</span>
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => void downloadProductSheet(selected)}
+                      className={`inline-flex items-center gap-2 rounded-md border border-[#EAEAEA] px-4 py-2.5 text-sm font-medium text-[#171916] hover:bg-[#F5F5F5] dark:border-[#262A25] dark:bg-[#0E100E] dark:text-[#F4F3EE] dark:hover:bg-[#222621] ${FOCUS_SM}`}
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <span>{copy.downloadProduct}</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => setSelected(null)}
@@ -473,6 +595,18 @@ export function BoutiqueCatalog() {
               onClick={() => setZoomed(null)}
               className="relative z-10 cursor-zoom-out"
             >
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void downloadProductSheet(zoomed);
+                }}
+                aria-label={copy.downloadProduct}
+                title={copy.downloadProduct}
+                className={`absolute left-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1B4D3E] text-white hover:bg-[#133A2E] ${FOCUS_SM}`}
+              >
+                <Download className="h-5 w-5" aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={() => setZoomed(null)}

@@ -26,12 +26,17 @@ export type Lang = 'fr' | 'en';
 
 export type CategoryId =
   | 'alimentation'
+  | 'sauces'
+  | 'eaux'
+  | 'vins'
   | 'boissons'
   | 'emballage'
+  | 'hygiene'
   | 'maison'
   | 'mode'
   | 'electromenager'
-  | 'papeterie';
+  | 'papeterie'
+  | 'wifi';
 
 export interface LocalizedText {
   fr: string;
@@ -69,13 +74,13 @@ export interface ProductItem {
 export const HERO_MEDIA = {
   src: heroImg.src,
   alt: {
-    fr: "Rayons de la boutique pam à Lomé : boissons fraîches, papeterie et articles du quotidien",
-    en: 'Shelves at pam store in Lomé: chilled drinks, stationery and everyday items',
+    fr: "Rayons de la boutique PamPam à Lomé : boissons fraîches, papeterie et articles du quotidien",
+    en: 'Shelves at PamPam store in Lomé: chilled drinks, stationery and everyday items',
   },
 };
 
 export const STORE_DETAILS = {
-  brand: 'pam',
+  brand: 'PamPam',
   phoneDisplay: '+228 92 17 75 98',
   phoneHref: 'tel:+22892177598',
   whatsappHref: 'https://wa.me/22892177598',
@@ -89,12 +94,12 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'alimentation',
     label: { fr: 'Alimentation', en: 'Food & Pantry' },
     subtitle: {
-      fr: 'Denrées de base · Sauces & condiments',
-      en: 'Everyday staples · Sauces & condiments',
+      fr: 'Denrées de base · Garri, riz & sucre',
+      en: 'Everyday staples · Garri, rice & sugar',
     },
     description: {
-      fr: 'Garri, riz, sucre, huiles, mayonnaises et produits essentiels pour la cuisine de tous les jours.',
-      en: 'Garri, rice, sugar, cooking oils, mayonnaise and essential pantry items for daily meals.',
+      fr: 'Garri, riz et sucre en sachets pour la cuisine de tous les jours.',
+      en: 'Garri, rice and sugar in packs for everyday cooking.',
     },
     highlight: {
       fr: 'Arrivage régulier en boutique',
@@ -102,20 +107,83 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catAlimentationImg.src,
     imageAlt: {
-      fr: 'Sacs de riz et denrées de base en boutique chez pam',
-      en: 'Bags of rice and staple foods in store at pam',
+      fr: 'Sacs de riz et denrées de base en boutique chez PamPam',
+      en: 'Bags of rice and staple foods in store at PamPam',
+    },
+  },
+  {
+    id: 'sauces',
+    label: { fr: 'Sauces & Condiments', en: 'Sauces & Condiments' },
+    subtitle: {
+      fr: 'Mayonnaises · Huiles & épices',
+      en: 'Mayonnaise · Oils & spices',
+    },
+    description: {
+      fr: 'Mayonnaises, huiles de cuisine et condiments pour assaisonner vos plats.',
+      en: 'Mayonnaise, cooking oils and condiments to season your meals.',
+    },
+    highlight: {
+      fr: 'Formats pour la maison et les fêtes',
+      en: 'Home and event sizes',
+    },
+    imageSrc: produitMayonnaisesImg.src,
+    imageAlt: {
+      fr: 'Mayonnaises et sauces en boutique chez PamPam',
+      en: 'Mayonnaise and sauces in store at PamPam',
+    },
+  },
+  {
+    id: 'eaux',
+    label: { fr: 'Eaux', en: 'Water' },
+    subtitle: {
+      fr: 'Pure Water · Eau fraîche',
+      en: 'Pure Water · Chilled water',
+    },
+    description: {
+      fr: 'Eaux purifiées en bouteilles et sachets, fraîches au comptoir chaque jour.',
+      en: 'Purified water in bottles and sachets, chilled at the counter every day.',
+    },
+    highlight: {
+      fr: 'Service frais prêt à emporter',
+      en: 'Chilled and ready to go',
+    },
+    imageSrc: produitPureWaterImg.src,
+    imageAlt: {
+      fr: 'Eaux purifiées fraîches en boutique chez PamPam',
+      en: 'Chilled purified water in store at PamPam',
+    },
+  },
+  {
+    id: 'vins',
+    label: { fr: 'Vins', en: 'Wines' },
+    subtitle: {
+      fr: 'Rouges · Blancs · Rosés',
+      en: 'Red · White · Rosé',
+    },
+    description: {
+      fr: 'Vins rouges, blancs et rosés pour vos repas et réceptions.',
+      en: 'Red, white and rosé wines for your meals and gatherings.',
+    },
+    highlight: {
+      fr: 'Sélection pour vos réceptions',
+      en: 'A selection for your gatherings',
+    },
+    imageSrc: produitVinsImg.src,
+    imageAlt: {
+      fr: 'Sélection de vins en boutique chez PamPam',
+      en: 'Selection of wines in store at PamPam',
     },
   },
   {
     id: 'boissons',
-    label: { fr: 'Boissons', en: 'Beverages' },
+    label: { fr: 'Boissons Énergisantes & Jus', en: 'Energy Drinks & Juices' },
     subtitle: {
-      fr: 'Pure Water · Vins · Énergisantes & jus',
-      en: 'Pure Water · Wines · Energy & juices',
+      fr: 'Boissons toniques · Jus',
+      en: 'Energy drinks · Juices',
     },
     description: {
-      fr: 'Eau purifiée fraîche au quotidien, vins rouges, blancs et rosés pour vos réceptions et boissons toniques.',
-      en: 'Chilled purified water for everyday hydration, red, white and rosé wines, plus energy drinks and juices.',
+      fr: 'Boissons énergisantes et jus pour la journée et vos événements.',
+      en: 'Energy drinks and juices for the day and your events.',
     },
     highlight: {
       fr: 'Service frais prêt à emporter',
@@ -123,8 +191,8 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catBoissonsImg.src,
     imageAlt: {
-      fr: 'Sélection de vins, eaux minérales et jus de fruits chez pam',
-      en: 'Selection of wines, mineral water and fruit juices at pam',
+      fr: 'Sélection de vins, eaux minérales et jus de fruits chez PamPam',
+      en: 'Selection of wines, mineral water and fruit juices at PamPam',
     },
   },
   {
@@ -144,20 +212,41 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catEmballageImg.src,
     imageAlt: {
-      fr: 'Piles de gobelets, assiettes et articles jetables chez pam',
-      en: 'Stacks of disposable cups, plates and tableware at pam',
+      fr: 'Piles de gobelets, assiettes et articles jetables chez PamPam',
+      en: 'Stacks of disposable cups, plates and tableware at PamPam',
+    },
+  },
+  {
+    id: 'hygiene',
+    label: { fr: 'Hygiène & Beauté', en: 'Hygiene & Beauty' },
+    subtitle: {
+      fr: 'Dentifrices familiaux',
+      en: 'Family toothpaste',
+    },
+    description: {
+      fr: 'Dentifrices pour toute la famille, pour le quotidien.',
+      en: 'Toothpaste for the whole family, for everyday use.',
+    },
+    highlight: {
+      fr: 'Pour toute la famille',
+      en: 'For the whole family',
+    },
+    imageSrc: produitDentifricesImg.src,
+    imageAlt: {
+      fr: 'Dentifrices en boutique chez PamPam',
+      en: 'Toothpaste in store at PamPam',
     },
   },
   {
     id: 'maison',
-    label: { fr: 'Maison & Hygiène', en: 'Home & Hygiene' },
+    label: { fr: 'Entretien Maison', en: 'Home Care' },
     subtitle: {
-      fr: 'Dentifrices · Anti-moustiques · Entretien',
-      en: 'Toothpaste · Mosquito care · Home care',
+      fr: 'Anti-moustiques · Cirage & allumettes',
+      en: 'Mosquito care · Polish & matches',
     },
     description: {
-      fr: 'Produits essentiels pour le foyer : dentifrices familiaux, sprays et spirales anti-moustiques, cirage et allumettes.',
-      en: 'Family toothpaste, mosquito sprays and coils, shoe polish and matches for everyday household care.',
+      fr: 'Essentiels du foyer : sprays et spirales anti-moustiques, cirage et allumettes.',
+      en: 'Household essentials: mosquito sprays and coils, shoe polish and matches.',
     },
     highlight: {
       fr: 'Indispensables à petits prix',
@@ -165,8 +254,8 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catMaisonImg.src,
     imageAlt: {
-      fr: 'Sprays anti-moustiques et produits d’entretien de la maison chez pam',
-      en: 'Mosquito sprays and home care products at pam',
+      fr: 'Sprays anti-moustiques et produits d’entretien de la maison chez PamPam',
+      en: 'Mosquito sprays and home care products at PamPam',
     },
   },
   {
@@ -186,8 +275,8 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catModeImg.src,
     imageAlt: {
-      fr: 'Chaussures et sandales de tous les jours exposées chez pam',
-      en: 'Everyday sneakers and leather sandals displayed at pam',
+      fr: 'Chaussures et sandales de tous les jours exposées chez PamPam',
+      en: 'Everyday sneakers and leather sandals displayed at PamPam',
     },
   },
   {
@@ -207,20 +296,20 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catElectromenagerImg.src,
     imageAlt: {
-      fr: 'Thermos isothermes et petit électroménager en rayon chez pam',
-      en: 'Insulated thermos flasks and small appliances on shelves at pam',
+      fr: 'Thermos isothermes et petit électroménager en rayon chez PamPam',
+      en: 'Insulated thermos flasks and small appliances on shelves at PamPam',
     },
   },
   {
     id: 'papeterie',
     label: { fr: 'Impression & Papeterie', en: 'Printing & Stationery' },
     subtitle: {
-      fr: 'Tirage de plan · Calques · Recharge WiFi',
-      en: 'Plan printing · Tracing paper · WiFi top-ups',
+      fr: 'Tirage de plan · Calques · Photocopies',
+      en: 'Plan printing · Tracing paper · Photocopies',
     },
     description: {
-      fr: 'Impression rapide, photocopies, tirage de plans, papiers calques, chemises cartonnées et recharges internet.',
-      en: 'Fast printing, photocopies, architectural plan printing, tracing paper, folders and WiFi data top-ups.',
+      fr: 'Impression rapide, photocopies, tirage de plans, papiers calques et chemises cartonnées.',
+      en: 'Fast printing, photocopies, architectural plan printing, tracing paper and folders.',
     },
     highlight: {
       fr: 'Service comptoir sans attente',
@@ -228,8 +317,29 @@ export const CATEGORIES: CategoryMeta[] = [
     },
     imageSrc: catPapeterieImg.src,
     imageAlt: {
-      fr: 'Chemises cartonnées et fournitures de papeterie chez pam',
-      en: 'Cardboard folders and stationery supplies at pam',
+      fr: 'Chemises cartonnées et fournitures de papeterie chez PamPam',
+      en: 'Cardboard folders and stationery supplies at PamPam',
+    },
+  },
+  {
+    id: 'wifi',
+    label: { fr: 'Téléphonie & WiFi', en: 'Phone & WiFi' },
+    subtitle: {
+      fr: 'Recharges WiFi · Forfaits internet',
+      en: 'WiFi top-ups · Data bundles',
+    },
+    description: {
+      fr: 'Recharge WiFi et forfaits internet disponibles au comptoir.',
+      en: 'WiFi top-ups and data bundles available at the counter.',
+    },
+    highlight: {
+      fr: 'Disponible tous les jours',
+      en: 'Available every day',
+    },
+    imageSrc: produitWifiImg.src,
+    imageAlt: {
+      fr: 'Recharge WiFi et forfaits internet chez PamPam',
+      en: 'WiFi top-ups and data bundles at PamPam',
     },
   },
 ];
@@ -248,7 +358,7 @@ export const SHOWCASE_GROUPS: {
     },
   },
   {
-    categoryId: 'boissons',
+    categoryId: 'vins',
     imageSrc: catBoissonsImg.src,
     imageAlt: {
       fr: 'Vins rouges et blancs, eaux minérales et jus de fruits',
@@ -323,7 +433,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'mayonnaises',
-    category: 'alimentation',
+    category: 'sauces',
     name: { fr: 'Mayonnaises & Sauces', en: 'Mayonnaise & Sauces' },
     description: {
       fr: 'Mayonnaises onctueuses et sauces d’accompagnement pour vos plats.',
@@ -354,7 +464,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'huiles-epices',
-    category: 'alimentation',
+    category: 'sauces',
     name: { fr: 'Huiles & Condiments', en: 'Cooking Oils & Condiments' },
     description: {
       fr: 'Huiles végétales, sel, poivre et assaisonnements du garde-manger.',
@@ -385,7 +495,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'pure-water',
-    category: 'boissons',
+    category: 'eaux',
     name: { fr: 'Pure Water & Eau Minérale', en: 'Pure Water & Mineral Water' },
     description: {
       fr: 'Eau purifiée fraîche et bouteilles d’eau minérale pour la journée.',
@@ -415,7 +525,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'vins',
-    category: 'boissons',
+    category: 'vins',
     name: { fr: 'Vins Rouges, Blancs & Rosés', en: 'Red, White & Rosé Wines' },
     description: {
       fr: 'Une cave accessible pour vos repas de famille, dîners et célébrations.',
@@ -535,7 +645,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'dentifrices',
-    category: 'maison',
+    category: 'hygiene',
     name: { fr: 'Dentifrices Familiaux', en: 'Family Toothpaste' },
     description: {
       fr: 'Pâtes dentifrices de qualité pour toute la famille, à tarif accessible.',
@@ -717,7 +827,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: 'recharge-wifi',
-    category: 'papeterie',
+    category: 'wifi',
     name: { fr: 'Recharge WiFi & Forfaits', en: 'WiFi Top-Ups & Data Plans' },
     description: {
       fr: 'Recharges internet et tickets WiFi rapides pour rester connecté au quartier.',
@@ -729,8 +839,8 @@ export const PRODUCTS: ProductItem[] = [
     availability: { fr: 'Disponible au comptoir', en: 'Available at counter' },
     imageSrc: produitWifiImg.src,
     imageAlt: {
-      fr: 'Service de recharge WiFi et forfaits internet chez pam',
-      en: 'WiFi top-up and internet plan counter at pam',
+      fr: 'Service de recharge WiFi et forfaits internet chez PamPam',
+      en: 'WiFi top-up and internet plan counter at PamPam',
     },
     specs: {
       fr: [
@@ -788,4 +898,4 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [{id:"paiement",question:{fr:"Quels moyens de paiement acceptez-vous en boutique ?",en:"Which payment methods are accepted in store?"},answer:{fr:"Nous acceptons les paiements en espèces (FCFA) ainsi que les règlements par Mobile Money (Mixx by Yas et Flooz) directement au comptoir.",en:"We accept cash payments in FCFA as well as Mobile Money transfers (Mixx by Yas and Flooz) directly at the counter."}},{id:"tirage-plans",question:{fr:"Faut-il prendre rendez-vous pour le tirage de plans et la papeterie ?",en:"Do I need an appointment for plan printing and stationery?"},answer:{fr:"Non, le service d’impression, photocopie, tirage de plans, calques et recharges WiFi est assuré sans rendez-vous tout au long de nos horaires d’ouverture.",en:"No appointment is needed. Plan printing, photocopying, tracing paper supplies and WiFi top-ups are available walk-in throughout our opening hours."}},{id:"disponibilite",question:{fr:"Comment vérifier si un article ou un format est disponible avant de passer ?",en:"How can I check if an item or size is in stock before visiting?"},answer:{fr:"Vous pouvez nous appeler au +228 92 17 75 98, nous écrire sur WhatsApp ou utiliser le formulaire ci-dessous : nous confirmons le stock et le tarif exact en FCFA.",en:"Call us at +228 92 17 75 98, message us on WhatsApp, or use the contact form below to confirm live stock and exact FCFA pricing."}},{id:"evenements",question:{fr:"Proposez-vous des quantités pour les cérémonies et événements ?",en:"Do you carry larger quantities for events and celebrations?"},answer:{fr:"Oui, notamment pour les packs d’eau, vins, boissons énergisantes, gobelets, couverts jetables et sachets d’emballage. Prévenez-nous la veille pour que nous préparions votre lot.",en:"Yes, especially for water packs, wines, energy drinks, cups, disposable cutlery and storage pouches. Let us know a day ahead so we can set your bundle aside."}}];
 
-export const UI_COPY = {fr:{navRayons:"Rayons",navCatalog:"Produits",navAbout:"La boutique",navHours:"Horaires",navCta:"Nous contacter",heroLocation:"Marché Massalassi · Adidogomé, Lomé",heroHeadline:"Tout ce qu’il faut pour la maison, au cœur du Marché Massalassi.",heroLead:"Chez pam, on passe prendre de l’eau fraîche, du garri ou une bouteille de vin, on dépose un plan à tirer sur calque ou on prend une recharge WiFi — ouvert tous les jours à Adidogomé.",heroPrimaryCta:"Voir les rayons",heroSecondaryCta:"Horaires & adresse",facts:[{label:"Lundi au samedi",value:"07:00 – 21:30",detail:"Ouvert sans interruption"},{label:"Dimanche",value:"09:00 – 21:00",detail:"Toute la journée"},{label:"Paiements",value:"FCFA · Mobile Money",detail:"Espèces, Flooz et Mixx by Yas"},{label:"Repère boutique",value:"Marché Massalassi",detail:"Bokovissimé, Adidogomé · Lomé"}],rayonsKicker:"En boutique",rayonsTitle:"Ce que vous trouvez dans nos rayons.",rayonsSubtitle:"Sept catégories du quotidien, de l’alimentation générale au comptoir impression et papeterie.",viewCategoryItems:"Voir les produits",catalogKicker:"Nos produits",catalogTitle:"Nos produits par catégorie.",catalogAll:"Tout voir",searchPlaceholder:"Chercher un article (garri, vin, plan, thermos...)",searchAria:"Rechercher un produit chez pam",clearSearch:"Effacer",emptyTitle:"Aucun article ne correspond à cette recherche.",emptyBody:"Réinitialisez le filtre pour revoir tous les rayons ou appelez-nous au +228 92 17 75 98.",emptyReset:"Afficher tout le répertoire",viewDetails:"Détails",zoomImage:"Agrandir l’image",catalogDisclaimer:"Articles disponibles en boutique selon les formats ou pointures en stock.",aboutKicker:"À Adidogomé",aboutTitle:"Une adresse de quartier pratique, sept jours sur sept.",aboutBody:"Installée au sein du Marché Massalassi à Bokovissimé, pam réunit l’alimentation courante, les boissons fraîches, les articles ménagers, les chaussures et les services de papeterie sans détour.",faqKicker:"En pratique",faqTitle:"Questions fréquentes avant de passer.",hoursKicker:"Passer chez pam",hoursTitle:"Horaires, adresse et contact direct.",hoursCardTitle:"Horaires d’ouverture",statusOpen:"Ouvert en ce moment",statusClosed:"Actuellement fermé",statusUntil:"Ferme à",statusOpensAt:"Ouvre à",addressTitle:"Adresse à Lomé",copyAddress:"Copier l’adresse",copiedAddress:"Adresse copiée",mapsLink:"Localisation Lomé",phoneTitle:"Téléphone & WhatsApp",whatsappButton:"Écrire sur WhatsApp",formTitle:"Poser une question à pam",formSubtitle:"Vérifier la disponibilité d’un article, un format ou un tarif en FCFA avant de passer.",formName:"Nom complet",formNamePh:"Kofi Mensah",formContact:"Téléphone ou e-mail",formContactPh:"+228 90 00 00 00 ou nom@exemple.com",formSubject:"Sujet",formMessage:"Votre message",formMessagePh:"Bonjour, avez-vous des formats de 1,5 L en stock aujourd’hui ?",formSubmit:"Envoyer le message",formSubmitting:"Envoi en cours...",formSentTitle:"Message transmis",formSentNote:"L’équipe pam vous répondra rapidement aux heures d’ouverture.",formSendAnother:"Envoyer un autre message",subjects:["Disponibilité d’un produit","Renseignement sur un tarif en FCFA","Tirage de plan & papeterie","Horaires & renseignements"],modalKicker:"Fiche article",modalPriceLabel:"Tarif indicatif",modalClose:"Fermer",modalContactCta:"Demander sur WhatsApp",footerDesc:"Boutique d’alimentation générale, boissons fraîches et services de proximité au cœur du Marché Massalassi à Lomé.",footerColCategories:"Rayons",footerColNav:"Navigation",footerColInfo:"Boutique & Paiement",footerFaq:"Questions fréquentes",footerPayments:"Espèces FCFA · Flooz · Mixx by Yas",footerBackTop:"Haut de page",footerRights:"© 2026 pam — Tous droits réservés",themeLight:"Clair",themeDark:"Sombre",themeAria:"Basculer entre le mode clair et le mode sombre",langAria:"Changer la langue entre français et anglais"},en:{navRayons:"Aisles",navCatalog:"Products",navAbout:"The shop",navHours:"Hours",navCta:"Contact us",heroLocation:"Massalassi Market · Adidogomé, Lomé",heroHeadline:"Everyday essentials for home and work, right at Massalassi Market.",heroLead:"Stop by pam for chilled water, garri or a bottle of wine, drop off a plan for tracing-paper printing or grab a WiFi top-up — open daily in Adidogomé.",heroPrimaryCta:"Browse aisles",heroSecondaryCta:"Hours & address",facts:[{label:"Monday to Saturday",value:"07:00 – 21:30",detail:"Open all day"},{label:"Sunday",value:"09:00 – 21:00",detail:"Full Sunday hours"},{label:"Payments",value:"FCFA · Mobile Money",detail:"Cash, Flooz & Mixx by Yas"},{label:"Landmark",value:"Massalassi Market",detail:"Bokovissimé, Adidogomé · Lomé"}],rayonsKicker:"In store",rayonsTitle:"What you will find on our shelves.",rayonsSubtitle:"Seven everyday departments, from staple groceries to walk-in plan printing and stationery.",viewCategoryItems:"See products",catalogKicker:"Our products",catalogTitle:"Our products by category.",catalogAll:"View all",searchPlaceholder:"Search an item (garri, wine, plans, thermos...)",searchAria:"Search products at pam",clearSearch:"Clear",emptyTitle:"No items match your search.",emptyBody:"Reset filters to browse all aisles or call us at +228 92 17 75 98.",emptyReset:"Show full directory",viewDetails:"Details",zoomImage:"Enlarge image",catalogDisclaimer:"Items available in store depending on pack size or shoe sizing in stock.",aboutKicker:"In Adidogomé",aboutTitle:"A practical neighborhood shop, open seven days a week.",aboutBody:"Located inside Massalassi Market in Bokovissimé, pam brings together daily groceries, cold drinks, home care, footwear and walk-in printing services under one roof.",faqKicker:"Good to know",faqTitle:"Common questions before your visit.",hoursKicker:"Visit pam",hoursTitle:"Opening hours, address and direct contact.",hoursCardTitle:"Opening hours",statusOpen:"Open now",statusClosed:"Currently closed",statusUntil:"Closes at",statusOpensAt:"Opens at",addressTitle:"Lomé address",copyAddress:"Copy address",copiedAddress:"Address copied",mapsLink:"Lomé map",phoneTitle:"Phone & WhatsApp",whatsappButton:"Message on WhatsApp",formTitle:"Send a message to pam",formSubtitle:"Check stock availability, bottle sizes or FCFA pricing before stopping by.",formName:"Full name",formNamePh:"Kofi Mensah",formContact:"Phone or email",formContactPh:"+228 90 00 00 00 or name@example.com",formSubject:"Subject",formMessage:"Your message",formMessagePh:"Hello, could you confirm whether 1.5 L packs are available today?",formSubmit:"Send message",formSubmitting:"Sending...",formSentTitle:"Message sent",formSentNote:"The pam team will get back to you promptly during opening hours.",formSendAnother:"Send another message",subjects:["Product availability","FCFA pricing inquiry","Plan printing & stationery","Hours & general info"],modalKicker:"Item details",modalPriceLabel:"Indicative price",modalClose:"Close",modalContactCta:"Ask on WhatsApp",footerDesc:"General groceries, chilled drinks and everyday counter services at the heart of Massalassi Market in Lomé.",footerColCategories:"Categories",footerColNav:"Navigation",footerColInfo:"Store & Payment",footerFaq:"FAQ",footerPayments:"Cash FCFA · Flooz · Mixx by Yas",footerBackTop:"Back to top",footerRights:"© 2026 pam — All rights reserved",themeLight:"Light",themeDark:"Dark",themeAria:"Toggle between light and dark theme",langAria:"Switch language between French and English"}} as const;
+export const UI_COPY = {fr:{navRayons:"Rayons",navCatalog:"Produits",navAbout:"La boutique",navHours:"Horaires",navCta:"Nous contacter",heroLocation:"Marché Massalassi · Adidogomé, Lomé",heroHeadline:"Tout ce qu’il faut pour la maison, au cœur du Marché Massalassi.",heroLead:"Chez PamPam, on passe prendre de l’eau fraîche, du garri ou une bouteille de vin, on dépose un plan à tirer sur calque ou on prend une recharge WiFi — ouvert tous les jours à Adidogomé.",heroPrimaryCta:"Voir les rayons",heroSecondaryCta:"Horaires & adresse",facts:[{label:"Lundi au samedi",value:"07:00 – 21:30",detail:"Ouvert sans interruption"},{label:"Dimanche",value:"09:00 – 21:00",detail:"Toute la journée"},{label:"Paiements",value:"FCFA · Mobile Money",detail:"Espèces, Flooz et Mixx by Yas"},{label:"Repère boutique",value:"Marché Massalassi",detail:"Bokovissimé, Adidogomé · Lomé"}],rayonsKicker:"En boutique",rayonsTitle:"Ce que vous trouvez dans nos rayons.",rayonsSubtitle:"Plusieurs catégories du quotidien, de l’alimentation générale au comptoir impression et papeterie.",viewCategoryItems:"Voir les produits",catalogKicker:"Nos produits",catalogTitle:"Nos produits par catégorie.",catalogAll:"Tout voir",searchPlaceholder:"Chercher un article (garri, vin, plan, thermos...)",searchAria:"Rechercher un produit chez PamPam",clearSearch:"Effacer",emptyTitle:"Aucun article ne correspond à cette recherche.",emptyBody:"Réinitialisez le filtre pour revoir tous les rayons ou appelez-nous au +228 92 17 75 98.",emptyReset:"Afficher tout le répertoire",viewDetails:"Détails",zoomImage:"Agrandir l’image",downloadProduct:"Télécharger la fiche",catalogDisclaimer:"Articles disponibles en boutique selon les formats ou pointures en stock.",aboutKicker:"À Adidogomé",aboutTitle:"Une adresse de quartier pratique, sept jours sur sept.",aboutBody:"Installée au sein du Marché Massalassi à Bokovissimé, PamPam réunit l’alimentation courante, les boissons fraîches, les articles ménagers, les chaussures et les services de papeterie sans détour.",faqKicker:"En pratique",faqTitle:"Questions fréquentes avant de passer.",hoursKicker:"Passer chez PamPam",hoursTitle:"Horaires, adresse et contact direct.",hoursCardTitle:"Horaires d’ouverture",statusOpen:"Ouvert en ce moment",statusClosed:"Actuellement fermé",statusUntil:"Ferme à",statusOpensAt:"Ouvre à",addressTitle:"Adresse à Lomé",copyAddress:"Copier l’adresse",copiedAddress:"Adresse copiée",mapsLink:"Localisation Lomé",phoneTitle:"Téléphone & WhatsApp",whatsappButton:"Écrire sur WhatsApp",formTitle:"Poser une question à PamPam",formSubtitle:"Vérifier la disponibilité d’un article, un format ou un tarif en FCFA avant de passer.",formName:"Nom complet",formNamePh:"Kofi Mensah",formContact:"Téléphone ou e-mail",formContactPh:"+228 90 00 00 00 ou nom@exemple.com",formSubject:"Sujet",formMessage:"Votre message",formMessagePh:"Bonjour, avez-vous des formats de 1,5 L en stock aujourd’hui ?",formSubmit:"Envoyer le message",formSubmitting:"Envoi en cours...",formSentTitle:"Message transmis",formSentNote:"L’équipe PamPam vous répondra rapidement aux heures d’ouverture.",formSendAnother:"Envoyer un autre message",subjects:["Disponibilité d’un produit","Renseignement sur un tarif en FCFA","Tirage de plan & papeterie","Horaires & renseignements"],modalKicker:"Fiche article",modalPriceLabel:"Tarif indicatif",modalClose:"Fermer",modalContactCta:"Demander sur WhatsApp",footerDesc:"Boutique d’alimentation générale, boissons fraîches et services de proximité au cœur du Marché Massalassi à Lomé.",footerColCategories:"Rayons",footerColNav:"Navigation",footerColInfo:"Boutique & Paiement",footerFaq:"Questions fréquentes",footerPayments:"Espèces FCFA · Flooz · Mixx by Yas",footerBackTop:"Haut de page",footerRights:"© 2026 PamPam — Tous droits réservés",themeLight:"Clair",themeDark:"Sombre",themeAria:"Basculer entre le mode clair et le mode sombre",langAria:"Changer la langue entre français et anglais"},en:{navRayons:"Aisles",navCatalog:"Products",navAbout:"The shop",navHours:"Hours",navCta:"Contact us",heroLocation:"Massalassi Market · Adidogomé, Lomé",heroHeadline:"Everyday essentials for home and work, right at Massalassi Market.",heroLead:"Stop by PamPam for chilled water, garri or a bottle of wine, drop off a plan for tracing-paper printing or grab a WiFi top-up — open daily in Adidogomé.",heroPrimaryCta:"Browse aisles",heroSecondaryCta:"Hours & address",facts:[{label:"Monday to Saturday",value:"07:00 – 21:30",detail:"Open all day"},{label:"Sunday",value:"09:00 – 21:00",detail:"Full Sunday hours"},{label:"Payments",value:"FCFA · Mobile Money",detail:"Cash, Flooz & Mixx by Yas"},{label:"Landmark",value:"Massalassi Market",detail:"Bokovissimé, Adidogomé · Lomé"}],rayonsKicker:"In store",rayonsTitle:"What you will find on our shelves.",rayonsSubtitle:"Many everyday departments, from staple groceries to walk-in plan printing and stationery.",viewCategoryItems:"See products",catalogKicker:"Our products",catalogTitle:"Our products by category.",catalogAll:"View all",searchPlaceholder:"Search an item (garri, wine, plans, thermos...)",searchAria:"Search products at PamPam",clearSearch:"Clear",emptyTitle:"No items match your search.",emptyBody:"Reset filters to browse all aisles or call us at +228 92 17 75 98.",emptyReset:"Show full directory",viewDetails:"Details",zoomImage:"Enlarge image",downloadProduct:"Download product sheet",catalogDisclaimer:"Items available in store depending on pack size or shoe sizing in stock.",aboutKicker:"In Adidogomé",aboutTitle:"A practical neighborhood shop, open seven days a week.",aboutBody:"Located inside Massalassi Market in Bokovissimé, PamPam brings together daily groceries, cold drinks, home care, footwear and walk-in printing services under one roof.",faqKicker:"Good to know",faqTitle:"Common questions before your visit.",hoursKicker:"Visit PamPam",hoursTitle:"Opening hours, address and direct contact.",hoursCardTitle:"Opening hours",statusOpen:"Open now",statusClosed:"Currently closed",statusUntil:"Closes at",statusOpensAt:"Opens at",addressTitle:"Lomé address",copyAddress:"Copy address",copiedAddress:"Address copied",mapsLink:"Lomé map",phoneTitle:"Phone & WhatsApp",whatsappButton:"Message on WhatsApp",formTitle:"Send a message to PamPam",formSubtitle:"Check stock availability, bottle sizes or FCFA pricing before stopping by.",formName:"Full name",formNamePh:"Kofi Mensah",formContact:"Phone or email",formContactPh:"+228 90 00 00 00 or name@example.com",formSubject:"Subject",formMessage:"Your message",formMessagePh:"Hello, could you confirm whether 1.5 L packs are available today?",formSubmit:"Send message",formSubmitting:"Sending...",formSentTitle:"Message sent",formSentNote:"The PamPam team will get back to you promptly during opening hours.",formSendAnother:"Send another message",subjects:["Product availability","FCFA pricing inquiry","Plan printing & stationery","Hours & general info"],modalKicker:"Item details",modalPriceLabel:"Indicative price",modalClose:"Close",modalContactCta:"Ask on WhatsApp",footerDesc:"General groceries, chilled drinks and everyday counter services at the heart of Massalassi Market in Lomé.",footerColCategories:"Categories",footerColNav:"Navigation",footerColInfo:"Store & Payment",footerFaq:"FAQ",footerPayments:"Cash FCFA · Flooz · Mixx by Yas",footerBackTop:"Back to top",footerRights:"© 2026 PamPam — All rights reserved",themeLight:"Light",themeDark:"Dark",themeAria:"Toggle between light and dark theme",langAria:"Switch language between French and English"}} as const;

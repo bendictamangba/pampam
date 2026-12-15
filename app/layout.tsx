@@ -18,21 +18,21 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'pam — Alimentation générale & Proximité',
+  title: 'PamPam — Alimentation générale & Proximité',
   description:
-    "Site informatif de la boutique pam au Marché Massalassi à Lomé : alimentation générale, boissons, hygiène, papeterie, tarifs en FCFA, horaires et contact.",
+    "Site informatif de la boutique PamPam au Marché Massalassi à Lomé : alimentation générale, boissons, hygiène, papeterie, horaires et contact.",
   openGraph: {
-    title: 'pam — Alimentation générale & Proximité',
+    title: 'PamPam — Alimentation générale & Proximité',
     description:
-      "Site informatif de la boutique pam au Marché Massalassi à Lomé : alimentation générale, boissons, hygiène, papeterie et tarifs en FCFA.",
+      "Site informatif de la boutique PamPam au Marché Massalassi à Lomé : alimentation générale, boissons, hygiène, papeterie, horaires et contact.",
     type: 'website',
     locale: 'fr_FR',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'pam — Alimentation générale & Proximité',
+    title: 'PamPam — Alimentation générale & Proximité',
     description:
-      'Boutique pam à Adidogomé, Lomé : alimentation, boissons, maison, mode et papeterie.',
+      'Boutique PamPam à Adidogomé, Lomé : alimentation, boissons, maison, mode et papeterie.',
   },
 };
 

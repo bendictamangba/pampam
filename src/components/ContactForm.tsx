@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { CircleCheck } from 'lucide-react';
-import { UI_COPY } from '@/src/data/boutique';
+import { STORE_DETAILS, UI_COPY } from '@/src/data/boutique';
 import { useAppPreferences } from '@/src/components/AppPreferencesProvider';
 
 const INPUT_CLASS =
@@ -16,16 +15,14 @@ export function ContactForm() {
   const [contact, setContact] = useState('');
   const [subject, setSubject] = useState<string>(copy.subjects[0]);
   const [message, setMessage] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [confirmation, setConfirmation] = useState<string | null>(null);
 
   useEffect(() => {
     setSubject(UI_COPY[lang].subjects[0]);
     setError(null);
   }, [lang]);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
 
@@ -59,83 +56,16 @@ export function ContactForm() {
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          contact: trimmedContact,
-          subject,
-          message: message.trim(),
-          lang,
-        }),
-      });
-      const data = (await response.json()) as {
-        ok?: boolean;
-        error?: string;
-        confirmation?: string;
-      };
-      if (!response.ok || !data.ok) {
-        setError(
-          data.error ||
-            (lang === 'en'
-              ? 'An error occurred while sending your message.'
-              : "Une erreur est survenue lors de l'envoi du message."),
-        );
-        return;
-      }
-      setConfirmation(
-        data.confirmation ||
-          (lang === 'en'
-            ? 'Your message has been received by pam.'
-            : 'Votre message a bien été reçu par la boutique pam.'),
-      );
-      setName('');
-      setContact('');
-      setMessage('');
-    } catch {
-      setError(
-        lang === 'en'
-          ? 'Unable to connect right now. Feel free to call or message us on WhatsApp.'
-          : 'Connexion impossible pour le moment. Vous pouvez nous joindre par téléphone ou WhatsApp.',
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  if (confirmation) {
-    return (
-      <div className="rounded-xl border border-[#EAEAEA] bg-white p-8 dark:border-[#262A25] dark:bg-[#151815]">
-        <div className="flex items-start gap-3">
-          <CircleCheck
-            className="mt-0.5 h-6 w-6 shrink-0 text-[#1B4D3E] dark:text-[#86C5AA]"
-            aria-hidden="true"
-          />
-          <div>
-            <h3 className="font-display text-xl font-semibold text-[#171916] dark:text-[#F4F3EE]">
-              {copy.formSentTitle}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#5A5E55] dark:text-[#A5AA9F]">
-              {confirmation}
-            </p>
-            <p className="mt-2 text-xs text-[#5A5E55] dark:text-[#A5AA9F]">
-              {copy.formSentNote}
-            </p>
-            <button
-              type="button"
-              onClick={() => setConfirmation(null)}
-              className="mt-6 inline-flex items-center justify-center rounded-md border border-[#EAEAEA] bg-[#FAFAFA] px-4 py-2 text-sm font-medium text-[#171916] hover:bg-[#F5F5F5] dark:border-[#262A25] dark:bg-[#0E100E] dark:text-[#F4F3EE] dark:hover:bg-[#222621]"
-            >
-              {copy.formSendAnother}
-            </button>
-          </div>
-        </div>
-      </div>
+    const text =
+      lang === 'fr'
+        ? `Bonjour PamPam, je suis ${name.trim()} (${trimmedContact}).\nSujet : ${subject}\n${message.trim()}`
+        : `Hello PamPam, I am ${name.trim()} (${trimmedContact}).\nSubject: ${subject}\n${message.trim()}`;
+    window.open(
+      `${STORE_DETAILS.whatsappHref}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer',
     );
-  }
+  };
 
   return (
     <form
@@ -223,10 +153,9 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={submitting}
-        className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#1B4D3E] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#133A2E] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:bg-[#2D6A54] dark:hover:bg-[#245644]"
+        className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#1B4D3E] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#133A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:bg-[#2D6A54] dark:hover:bg-[#245644]"
       >
-        {submitting ? copy.formSubmitting : copy.formSubmit}
+        {copy.formSubmit}
       </button>
     </form>
   );

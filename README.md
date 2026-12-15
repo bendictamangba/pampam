@@ -1,20 +1,32 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# PamPam — Boutique de proximité à Lomé
 
-# Run and deploy your AI Studio app
+Site vitrine de la boutique **PamPam**, alimentation générale et articles du quotidien au Marché Massalassi (Bokovissimé, Adidogomé), Lomé, Togo.
 
-This contains everything you need to run your app locally.
+Le site présente les rayons et produits de la boutique (épicerie, sauces, eaux, vins, boissons, emballage, hygiène, entretien, mode, électroménager, impression & papeterie, téléphonie & WiFi), les horaires d'ouverture et les moyens de contact (téléphone, WhatsApp, formulaire ouvrant WhatsApp). Les prix sont confirmés en boutique ou par WhatsApp.
 
-View your app in AI Studio: https://ai.studio/apps/2f391514-c8f7-42a2-9905-e31a4a70a4e0
+## Développement local
 
-## Run Locally
+Prérequis : Node.js 20+ (ou Bun).
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+Puis ouvrir http://localhost:3000.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Build et production
+
+```bash
+npm run build
+npm run start
+```
+
+Le déploiement est assuré par Vercel : chaque push sur `main` déclenche un déploiement automatique (configuration dans `vercel.json`, preset Next.js).
+
+## Structure
+
+- `app/` — layout, page d'accueil, styles globaux, API
+- `src/components/` — barre de navigation, hero, catalogue, FAQ, formulaire de contact
+- `src/data/boutique.ts` — catégories, produits, horaires et textes FR/EN
+- `src/assets/images/` — photos réelles des produits et des rayons de la boutique

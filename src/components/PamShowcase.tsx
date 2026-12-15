@@ -77,7 +77,7 @@ export function PamShowcase() {
       <Navbar />
 
       <main>
-        {/* Section 1 : Hero vitrine de la boutique pam */}
+        {/* Section 1 : Hero vitrine de la boutique PamPam */}
         <section className="w-full px-[clamp(1.25rem,6vw,6.25rem)] pt-12 pb-16 md:pt-16 md:pb-24">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
             <motion.div
@@ -138,7 +138,7 @@ export function PamShowcase() {
                 <SafeImage
                   src={HERO_MEDIA.src}
                   alt={HERO_MEDIA.alt[lang]}
-                  fallbackLabel="Boutique d'alimentation générale pam"
+                  fallbackLabel="Boutique d'alimentation générale PamPam"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -286,23 +286,34 @@ export function PamShowcase() {
                         {STORE_DETAILS.addressLine2}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={copyAddress}
-                      className="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-[#1B4D3E] underline-offset-4 hover:underline dark:text-[#86C5AA]"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{copy.copiedAddress}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{copy.copyAddress}</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <button
+                        type="button"
+                        onClick={copyAddress}
+                        className="inline-flex items-center gap-1.5 self-start text-xs font-semibold text-[#1B4D3E] underline-offset-4 hover:underline dark:text-[#86C5AA]"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{copy.copiedAddress}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{copy.copyAddress}</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${STORE_DETAILS.addressLine1}, ${STORE_DETAILS.addressLine2}`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 self-start text-xs font-semibold text-[#1B4D3E] underline-offset-4 hover:underline dark:text-[#86C5AA]"
+                      >
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{copy.mapsLink}</span>
+                      </a>
+                    </div>
                   </div>
 
                   <div className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-5 dark:border-[#262A25] dark:bg-[#151815]">
@@ -352,7 +363,7 @@ export function PamShowcase() {
                 href="#"
                 className="font-display text-3xl font-medium tracking-[-0.03em] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                pam
+                PamPam
               </a>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
                 {copy.footerDesc}

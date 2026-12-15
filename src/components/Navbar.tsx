@@ -27,7 +27,7 @@ export function Navbar() {
           href="#"
           className={`font-display text-[1.75rem] font-medium tracking-[-0.03em] text-[#171916] whitespace-nowrap shrink-0 dark:text-[#F4F3EE] ${FOCUS}`}
         >
-          pam
+          PamPam
         </a>
 
         <nav
