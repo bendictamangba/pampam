@@ -9,7 +9,6 @@ import {
   SHOWCASE_GROUPS,
   STORE_DETAILS,
   UI_COPY,
-  productPriceLabel,
   type CategoryId,
   type ProductItem,
 } from '@/src/data/boutique';
@@ -29,15 +28,18 @@ export function BoutiqueCatalog() {
   const copy = UI_COPY[lang];
   const [searchQuery, setSearchQuery] = useState('');
   const [selected, setSelected] = useState<ProductItem | null>(null);
+  const [zoomed, setZoomed] = useState<ProductItem | null>(null);
 
   useEffect(() => {
-    if (!selected) return;
+    if (!selected && !zoomed) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null);
+      if (event.key !== 'Escape') return;
+      if (zoomed) setZoomed(null);
+      else setSelected(null);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [selected]);
+  }, [selected, zoomed]);
 
   const filterTabs = useMemo(
     () => [
@@ -291,9 +293,9 @@ export function BoutiqueCatalog() {
                   >
                     <button
                       type="button"
-                      onClick={() => setSelected(product)}
-                      className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] sm:w-48 dark:bg-[#1E221D]"
-                      aria-label={`${copy.viewDetails} — ${product.name[lang]}`}
+                      onClick={() => setZoomed(product)}
+                      className="aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] sm:w-48 dark:bg-[#1E221D]"
+                      aria-label={`${copy.zoomImage} — ${product.name[lang]}`}
                     >
                       <SafeImage
                         src={product.imageSrc}
@@ -312,15 +314,6 @@ export function BoutiqueCatalog() {
                               {product.availability[lang]}
                             </span>
                           </div>
-                          <p
-                            className={`text-sm font-semibold tabular-nums whitespace-nowrap ${
-                              product.priceMode === 'variable'
-                                ? 'text-[#1B4D3E] dark:text-[#86C5AA]'
-                                : 'text-[#171916] dark:text-[#F4F3EE]'
-                            }`}
-                          >
-                            {productPriceLabel(product, lang)}
-                          </p>
                         </div>
                         <h3 className="mt-1.5 text-base font-semibold text-[#171916] dark:text-[#F4F3EE]">
                           <button
@@ -414,15 +407,7 @@ export function BoutiqueCatalog() {
                   <p className="mt-2 text-sm leading-relaxed text-[#5A5E55] dark:text-[#A5AA9F]">
                     {selected.description[lang]}
                   </p>
-                  <div className="mt-5 flex items-baseline justify-between border-y border-[#EAEAEA] py-3 dark:border-[#262A25]">
-                    <span className="text-xs font-medium text-[#5A5E55] dark:text-[#A5AA9F]">
-                      {copy.modalPriceLabel} ({selected.unit[lang]})
-                    </span>
-                    <span className="text-xl font-semibold tabular-nums text-[#171916] dark:text-[#F4F3EE]">
-                      {productPriceLabel(selected, lang)}
-                    </span>
-                  </div>
-                  <dl className="mt-4 space-y-2 text-sm">
+                  <dl className="mt-5 space-y-2 text-sm">
                     {selected.specs[lang].map(([term, value]) => (
                       <div
                         key={term}
@@ -439,8 +424,8 @@ export function BoutiqueCatalog() {
                     <a
                       href={`${STORE_DETAILS.whatsappHref}?text=${encodeURIComponent(
                         lang === 'fr'
-                          ? `Bonjour pam, je souhaite connaître la disponibilité et le tarif pour : ${selected.name.fr}`
-                          : `Hello pam, could you share availability and today's price for: ${selected.name.en}`,
+                          ? `Bonjour pam, je souhaite connaître la disponibilité pour : ${selected.name.fr}`
+                          : `Hello pam, could you share availability for: ${selected.name.en}`,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -459,6 +444,52 @@ export function BoutiqueCatalog() {
                   </div>
                 </div>
               </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {zoomed && (
+          <div
+            className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${copy.zoomImage} — ${zoomed.name[lang]}`}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setZoomed(null)}
+              className="fixed inset-0"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => setZoomed(null)}
+              className="relative z-10 cursor-zoom-out"
+            >
+              <button
+                type="button"
+                onClick={() => setZoomed(null)}
+                aria-label={copy.modalClose}
+                className={`absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1B4D3E] text-white hover:bg-[#133A2E] ${FOCUS_SM}`}
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <SafeImage
+                src={zoomed.imageSrc}
+                alt={zoomed.imageAlt[lang]}
+                fallbackLabel={zoomed.name[lang]}
+                className="max-h-[94vh] w-auto max-w-[96vw] cursor-zoom-out rounded-md object-contain"
+              />
+              <p className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3.5 py-1.5 text-center text-sm font-medium whitespace-nowrap text-white">
+                {zoomed.name[lang]}
+              </p>
             </motion.div>
           </div>
         )}

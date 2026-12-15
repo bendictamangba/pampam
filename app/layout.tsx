@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import { Montserrat, Open_Sans } from 'next/font/google';
 import './globals.css';
 import { AppPreferencesProvider } from '@/src/components/AppPreferencesProvider';
 
-const fraunces = Fraunces({
+const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-fraunces',
+  weight: ['500', '600', '700', '800', '900'],
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const openSans = Open_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
+  variable: '--font-opensans',
   display: 'swap',
 });
 
@@ -45,7 +45,7 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plusJakartaSans.variable}`}
+      className={`${montserrat.variable} ${openSans.variable}`}
     >
       <body className="min-h-screen bg-white font-sans text-[#171916] antialiased transition-colors duration-200 selection:bg-[#1B4D3E]/15 selection:text-[#171916] dark:bg-[#0E100E] dark:text-[#F4F3EE] dark:selection:bg-[#86C5AA]/20 dark:selection:text-[#F4F3EE]">
         <AppPreferencesProvider>{children}</AppPreferencesProvider>
