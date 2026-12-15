@@ -77,7 +77,7 @@ export function BoutiqueCatalog() {
 
   return (
     <>
-      <section id="rayons" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <section id="rayons" className="w-full px-4 py-16 sm:px-6 lg:px-10 md:py-24">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#1B4D3E] dark:text-[#86C5AA]">
@@ -144,16 +144,16 @@ export function BoutiqueCatalog() {
           })}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8 xl:grid-cols-4">
           {secondary.map((showcase) => {
             const category = CATEGORIES.find((c) => c.id === showcase.categoryId);
             if (!category) return null;
             return (
               <article
                 key={showcase.categoryId}
-                className="group flex flex-col gap-5 border-b border-[#EAEAEA] pb-8 sm:flex-row sm:items-start dark:border-[#262A25]"
+                className="group flex flex-col gap-5 border-b border-[#EAEAEA] pb-8 dark:border-[#262A25]"
               >
-                <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-[#F5F5F5] sm:w-40 dark:bg-[#151815]">
+                <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-[#F5F5F5] dark:bg-[#151815]">
                   <SafeImage
                     src={showcase.imageSrc}
                     alt={showcase.imageAlt[lang]}
@@ -197,7 +197,7 @@ export function BoutiqueCatalog() {
         id="produits"
         className="border-y border-[#EAEAEA] bg-white py-16 md:py-24 dark:border-[#262A25] dark:bg-[#141714]"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
               <p className="text-sm font-medium text-[#1B4D3E] dark:text-[#86C5AA]">
@@ -280,19 +280,19 @@ export function BoutiqueCatalog() {
               </button>
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-4">
               {filteredProducts.map((product) => {
                 const categoryLabel =
                   CATEGORIES.find((c) => c.id === product.category)?.label[lang] ?? product.category;
                 return (
                   <div
                     key={product.id}
-                    className="group flex flex-col gap-4 border-b border-[#EAEAEA] py-6 transition-colors duration-150 sm:flex-row sm:items-start sm:gap-5 dark:border-[#262A25]"
+                    className="group flex flex-col gap-4 border-b border-[#EAEAEA] pb-6 transition-colors duration-150 dark:border-[#262A25]"
                   >
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
-                      className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] sm:w-40 dark:bg-[#1E221D]"
+                      className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:bg-[#1E221D]"
                       aria-label={`${copy.viewDetails} — ${product.name[lang]}`}
                     >
                       <SafeImage
